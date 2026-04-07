@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рутина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="aurora aurora-left"></div>
+        <div class="aurora aurora-right"></div>
+
+        <main class="desktop-frame">
+            <aside class="sidebar glass-card">
+                <div class="brand-block">
+                    <p class="eyebrow">Planner</p>
+                    <h1>Рутина</h1>
+                    <p class="sidebar-copy">Спокойное пространство для повторяющихся дел, мелких задач и ежедневных списков.</p>
+                </div>
+
+                <section class="mini-calendar">
+                    <div class="section-header section-header-compact">
+                        <h2>Календарь</h2>
+                        <div class="date-pill" id="todayLabel"></div>
+                    </div>
+                    <div class="calendar-toolbar">
+                        <button id="prevMonthButton" class="calendar-nav-button" type="button" aria-label="Предыдущий месяц">&#8249;</button>
+                        <div class="calendar-selectors">
+                            <div class="menu-field calendar-menu-field" id="monthMenu">
+                                <button id="monthTrigger" class="menu-trigger calendar-trigger" type="button" aria-expanded="false">
+                                    <span id="monthValue">Месяц</span>
+                                    <span class="select-chevron">&#9662;</span>
+                                </button>
+                                <div class="menu-dropdown calendar-dropdown">
+                                    <div id="monthOptions" class="menu-options"></div>
+                                </div>
+                            </div>
+                            <div class="menu-field calendar-menu-field calendar-menu-field-year" id="yearMenu">
+                                <button id="yearTrigger" class="menu-trigger calendar-trigger" type="button" aria-expanded="false">
+                                    <span id="yearValue">2026</span>
+                                    <span class="select-chevron">&#9662;</span>
+                                </button>
+                                <div class="menu-dropdown calendar-dropdown">
+                                    <div id="yearOptions" class="menu-options"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="nextMonthButton" class="calendar-nav-button" type="button" aria-label="Следующий месяц">&#8250;</button>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </section>
+
+                <section class="folder-panel">
+                    <div class="section-header section-header-compact">
+                        <h2>Папки</h2>
+                        <span class="section-hint">Быстрый обзор</span>
+                    </div>
+                    <form id="folderForm" class="folder-form">
+                        <label class="folder-input-wrap" for="folderName">
+                            <span class="input-icon">+</span>
+                            <input id="folderName" name="folderName" type="text" maxlength="32" placeholder="Новая папка" required>
+                        </label>
+                        <button class="secondary-button" type="submit">Создать</button>
+                    </form>
+                    <div id="folderList" class="folder-list"></div>
+                </section>
+            </aside>
+
+            <section class="main-column">
+                <section class="hero-card glass-card">
+                    <div class="hero-top">
+                        <div>
+                            <p class="eyebrow">Рабочий стол</p>
+                            <h2 class="hero-title">Ежедневные дела</h2>
+                        </div>
+                    </div>
+
+                    <p class="hero-copy">
+                        Открывай день с понятной структурой: слева навигация, справа задачи, сверху быстрый обзор прогресса.
+                    </p>
+
+                    <div class="stats-grid">
+                        <article class="stat-tile">
+                            <span class="stat-label">Всего</span>
+                            <strong class="stat-value" id="totalTasks">0</strong>
+                        </article>
+                        <article class="stat-tile">
+                            <span class="stat-label">В работе</span>
+                            <strong class="stat-value" id="activeTasks">0</strong>
+                        </article>
+                        <article class="stat-tile">
+                            <span class="stat-label">Готово</span>
+                            <strong class="stat-value" id="doneTasks">0</strong>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="content-grid">
+                    <section class="composer glass-card">
+                        <div class="section-header">
+                            <h2>Новое дело</h2>
+                            <span class="section-hint">Сохраняется в браузере</span>
+                        </div>
+
+                        <form id="taskForm" class="task-form">
+                            <div class="selected-date-card">
+                                <span class="selected-date-label">Дата задачи</span>
+                                <strong id="selectedDateLabel">Сегодня</strong>
+                            </div>
+
+                            <label class="input-group">
+                                <span>Название</span>
+                                <input id="taskTitle" name="title" type="text" maxlength="80" placeholder="Например, отправить отчет" required>
+                            </label>
+
+                            <div class="form-row">
+                                <label class="input-group">
+                                    <span>Категория</span>
+                                    <div class="menu-field" id="categoryMenu">
+                                        <button id="categoryTrigger" class="menu-trigger" type="button" aria-expanded="false">
+                                            <span id="categoryValue">Выбери папку</span>
+                                            <span class="select-chevron">&#9662;</span>
+                                        </button>
+                                        <div class="menu-dropdown">
+                                            <div id="categoryOptions" class="menu-options"></div>
+                                        </div>
+                                    </div>
+                                    <select id="taskCategory" name="category" class="native-hidden"></select>
+                                </label>
+
+                                <label class="input-group">
+                                    <span>Время</span>
+                                    <div class="menu-field" id="timeMenu">
+                                        <button id="timeTrigger" class="menu-trigger" type="button" aria-expanded="false">
+                                            <span id="timeValue">09:00</span>
+                                            <span class="time-icon">&#9716;</span>
+                                        </button>
+                                        <div class="menu-dropdown menu-dropdown-wide">
+                                            <div id="timePresetGrid" class="time-grid"></div>
+                                            <div class="time-customizer">
+                                                <label>
+                                                    <span>Час</span>
+                                                    <select id="timeHour"></select>
+                                                </label>
+                                                <label>
+                                                    <span>Мин</span>
+                                                    <select id="timeMinute"></select>
+                                                </label>
+                                                <button id="applyTimeButton" class="secondary-button secondary-button-soft" type="button">Применить</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input id="taskTime" name="time" type="time" value="09:00" class="native-hidden">
+                                </label>
+                            </div>
+
+                            <label class="input-group">
+                                <span>Заметка</span>
+                                <textarea id="taskNote" name="note" rows="3" maxlength="160" placeholder="Короткое пояснение или шаги"></textarea>
+                            </label>
+
+                            <button class="primary-button" type="submit">Добавить задачу</button>
+                        </form>
+                    </section>
+
+                    <section class="tasks-panel glass-card">
+                        <div class="section-header">
+                            <h2 id="tasksHeading">Сегодня</h2>
+                            <div class="filter-row">
+                                <button class="filter-chip is-active" data-filter="all" type="button">Все</button>
+                                <button class="filter-chip" data-filter="active" type="button">Активные</button>
+                                <button class="filter-chip" data-filter="done" type="button">Готовые</button>
+                            </div>
+                        </div>
+
+                        <div id="taskList" class="task-list"></div>
+                        <div id="emptyState" class="empty-state">
+                            <p>Пока пусто. Добавь первое дело и собери свой спокойный рабочий день.</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
